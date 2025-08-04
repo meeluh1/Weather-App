@@ -3,13 +3,17 @@ import java.net.URL;
 import java.util.Scanner;
 import org.json.JSONObject;
 
+
 public class WeatherApp {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.println("Enter city name: ");
         String city = sc.nextLine();
 
-        String apiKey = "3ebb52067e2a53b6ef7b35b0a906bbf2";
+
+        String apiKey = "API_KEY";
+
+
         String urlString = "https://api.openweathermap.org/data/2.5/weather?q="
                 + city + "&appid=" + apiKey + "&units=metric";
 
@@ -35,7 +39,7 @@ public class WeatherApp {
 
             String condition = obj.getJSONArray("weather").getJSONObject(0).getString("description");
 
-            System.out.println("\n🌤 Weather in " + city + ":");
+            System.out.println("🌤 Weather in " + city + ":");
             System.out.println("Temperature: " + temp + "°C");
             System.out.println("Humidity: " + humidity + "%");
             System.out.println("Condition: " + condition);
